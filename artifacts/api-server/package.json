@@ -1,0 +1,5 @@
+{
+  "name": "@finance/api-server",
+  "private": true,
+  "type": "module"
+}

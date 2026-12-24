@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798035423214,
+      "tag": "0000_clean_deathbird",
+      "breakpoints": true
+    }
+  ]
+}

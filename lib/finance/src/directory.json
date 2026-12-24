@@ -1,0 +1,182 @@
+[
+  {
+    "id": "sbi",
+    "name": "State Bank of India",
+    "display": "SBI",
+    "initials": "SBI",
+    "color": "#116697",
+    "category": "Public",
+    "logo": "/banks/sbi.svg"
+  },
+  {
+    "id": "hdfc",
+    "name": "HDFC Bank",
+    "display": "HDFC Bank",
+    "initials": "HDFC",
+    "color": "#164887",
+    "category": "Private",
+    "logo": "/banks/hdfc.svg"
+  },
+  {
+    "id": "icici",
+    "name": "ICICI Bank",
+    "display": "ICICI Bank",
+    "initials": "ICICI",
+    "color": "#aa4719",
+    "category": "Private",
+    "logo": "/banks/icici.svg"
+  },
+  {
+    "id": "axis",
+    "name": "Axis Bank",
+    "display": "Axis Bank",
+    "initials": "AXIS",
+    "color": "#9c214b",
+    "category": "Private",
+    "logo": "/banks/axis.svg"
+  },
+  {
+    "id": "pnb",
+    "name": "Punjab National Bank",
+    "display": "Punjab National Bank",
+    "initials": "PNB",
+    "color": "#98334b",
+    "category": "Public",
+    "logo": "/banks/pnb.svg"
+  },
+  {
+    "id": "kotak",
+    "name": "Kotak Mahindra Bank",
+    "display": "Kotak Mahindra Bank",
+    "initials": "KMB",
+    "color": "#183768",
+    "category": "Private",
+    "logo": null
+  },
+  {
+    "id": "bob",
+    "name": "Bank of Baroda",
+    "display": "Bank of Baroda",
+    "initials": "BOB",
+    "color": "#bf480b",
+    "category": "Public",
+    "logo": null
+  },
+  {
+    "id": "canara",
+    "name": "Canara Bank",
+    "display": "Canara Bank",
+    "initials": "CB",
+    "color": "#05769a",
+    "category": "Public",
+    "logo": null
+  },
+  {
+    "id": "union",
+    "name": "Union Bank of India",
+    "display": "Union Bank of India",
+    "initials": "UBI",
+    "color": "#c63349",
+    "category": "Public",
+    "logo": "/banks/union.svg"
+  },
+  {
+    "id": "boi",
+    "name": "Bank of India",
+    "display": "Bank of India",
+    "initials": "BOI",
+    "color": "#1462a6",
+    "category": "Public",
+    "logo": null
+  },
+  {
+    "id": "idfc",
+    "name": "IDFC FIRST Bank",
+    "display": "IDFC FIRST Bank",
+    "initials": "IDFC",
+    "color": "#991f21",
+    "category": "Private",
+    "logo": "/banks/idfc.svg"
+  },
+  {
+    "id": "federal",
+    "name": "Federal Bank",
+    "display": "Federal Bank",
+    "initials": "FB",
+    "color": "#164e77",
+    "category": "Private",
+    "logo": "/banks/federal.svg"
+  },
+  {
+    "id": "indusind",
+    "name": "IndusInd Bank",
+    "display": "IndusInd Bank",
+    "initials": "IIB",
+    "color": "#973039",
+    "category": "Private",
+    "logo": "/banks/indusind.svg"
+  },
+  {
+    "id": "yes",
+    "name": "YES Bank",
+    "display": "YES Bank",
+    "initials": "YES",
+    "color": "#17468e",
+    "category": "Private",
+    "logo": null
+  },
+  {
+    "id": "indian",
+    "name": "Indian Bank",
+    "display": "Indian Bank",
+    "initials": "IB",
+    "color": "#1268a0",
+    "category": "Public",
+    "logo": null
+  },
+  {
+    "id": "iob",
+    "name": "Indian Overseas Bank",
+    "display": "Indian Overseas Bank",
+    "initials": "IOB",
+    "color": "#264f92",
+    "category": "Public",
+    "logo": "/banks/iob.svg"
+  },
+  {
+    "id": "central",
+    "name": "Central Bank of India",
+    "display": "Central Bank of India",
+    "initials": "CBI",
+    "color": "#1477aa",
+    "category": "Public",
+    "logo": null
+  },
+  {
+    "id": "uco",
+    "name": "UCO Bank",
+    "display": "UCO Bank",
+    "initials": "UCO",
+    "color": "#1669a1",
+    "category": "Public",
+    "logo": null
+  },
+  {
+    "id": "bom",
+    "name": "Bank of Maharashtra",
+    "display": "Bank of Maharashtra",
+    "initials": "BOM",
+    "color": "#176999",
+    "category": "Public",
+    "logo": "/banks/bom.svg"
+  },
+  {
+    "id": "psb",
+    "name": "Punjab & Sind Bank",
+    "display": "Punjab & Sind Bank",
+    "initials": "PSB",
+    "color": "#056d55",
+    "category": "Public",
+    "logo": null
+  }
+]

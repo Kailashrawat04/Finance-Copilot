@@ -1,0 +1,59 @@
+{
+  "name": "finance-copilot",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts --mode sandbox",
+    "dev:app": "vite --config vite.config.ts",
+    "dev:api": "node --import tsx --env-file=.env artifacts/api-server/src/index.ts",
+    "generate": "orval --config orval.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build": "pnpm build:app",
+    "build:app": "node scripts/require-publishable.mjs && vite build && esbuild artifacts/api-server/src/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/node/index.mjs",
+    "start": "node --env-file=.env dist/node/index.mjs",
+    "db:migrate": "node --import tsx --env-file=.env lib/db/src/migrate.ts",
+    "db:generate": "drizzle-kit generate --config=drizzle.config.ts"
+  },
+  "dependencies": {
+    "@clerk/express": "^2.1.0",
+    "@clerk/react": "^6.10.0",
+    "@tanstack/react-query": "^5.95.0",
+    "@fontsource-variable/manrope": "^5.2.5",
+    "drizzle-orm": "0.45.4",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.0",
+    "helmet": "^8.1.0",
+    "lucide-react": "^1.0.0",
+    "pg": "^8.16.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "wouter": "^3.9.0",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.16",
+    "@tailwindcss/vite": "^4.2.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.12.0",
+    "@types/pg": "^8.16.0",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.0",
+    "drizzle-kit": "^0.31.9",
+    "esbuild": "0.28.2",
+    "orval": "8.55.0",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.2",
+    "@vitejs/plugin-react": "^5.1.4",
+    "@testing-library/react": "^16.3.0",
+    "jsdom": "^30.0.1",
+    "@types/jsdom": "^27.0.0"
+  }
+}

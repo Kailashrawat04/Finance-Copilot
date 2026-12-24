@@ -1,0 +1,670 @@
+openapi: 3.0.3
+info:
+  title: Finance Copilot
+  version: 1.0.0
+  description: Authenticated manual INR ledger. Amounts on the wire are integer paise
+    strings. Only the final four digits may be supplied.
+security:
+- clerk: []
+paths:
+  /api/finance/dashboard:
+    get:
+      operationId: getDashboard
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/accounts:
+    get:
+      operationId: listAccounts
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    post:
+      operationId: createAccount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewAccount'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/accounts/{id}:
+    get:
+      operationId: getAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    patch:
+      operationId: editAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditAccount'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    delete:
+      operationId: deleteAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/accounts/{id}/archive:
+    post:
+      operationId: archiveAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/accounts/{id}/restore:
+    post:
+      operationId: restoreAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/transactions:
+    get:
+      operationId: listTransactions
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Transaction'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    post:
+      operationId: createTransaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTransaction'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/transactions/{id}/post:
+    post:
+      operationId: postTransaction
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/transactions/{id}/void:
+    post:
+      operationId: voidTransaction
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/budgets:
+    put:
+      operationId: setBudget
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Budget'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/assistant:
+    post:
+      operationId: askAssistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Question'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Answer'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  securitySchemes:
+    clerk:
+      type: http
+      scheme: bearer
+  schemas:
+    BankId:
+      type: string
+      enum:
+      - sbi
+      - hdfc
+      - icici
+      - axis
+      - pnb
+      - kotak
+      - bob
+      - canara
+      - union
+      - boi
+      - idfc
+      - federal
+      - indusind
+      - 'yes'
+      - indian
+      - iob
+      - central
+      - uco
+      - bom
+      - psb
+    AccountType:
+      type: string
+      enum:
+      - Savings
+      - Current
+      - Salary
+      - Credit card
+      - Cash
+      - Other
+    ConnectionStatus:
+      type: string
+      enum:
+      - manual
+      - not_connected
+      - connecting
+      - connected
+      - connection_expired
+      - sync_failed
+    Kind:
+      type: string
+      enum:
+      - income
+      - expense
+      - transfer
+      - refund
+    Category:
+      type: string
+      enum:
+      - Food
+      - Travel
+      - Shopping
+      - Bills
+      - Housing
+      - Health
+      - Education
+      - Entertainment
+      - Salary
+      - Transfer
+      - Other
+    NewAccount:
+      type: object
+      additionalProperties: false
+      required:
+      - bankId
+      - nickname
+      - type
+      - currency
+      - openingPaise
+      properties:
+        bankId:
+          $ref: '#/components/schemas/BankId'
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 45
+        type:
+          $ref: '#/components/schemas/AccountType'
+        currency:
+          type: string
+          enum:
+          - INR
+        openingPaise:
+          type: string
+          pattern: ^-?(0|[1-9][0-9]{0,14})$
+        last4:
+          type: string
+          pattern: ^[0-9]{4}$
+        notes:
+          type: string
+          minLength: 0
+          maxLength: 250
+    EditAccount:
+      type: object
+      additionalProperties: false
+      required:
+      - version
+      properties:
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 45
+        notes:
+          type: string
+          minLength: 0
+          maxLength: 250
+        balancePaise:
+          type: string
+          pattern: ^-?(0|[1-9][0-9]{0,14})$
+        version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+    Account:
+      type: object
+      additionalProperties: false
+      required:
+      - bankId
+      - nickname
+      - type
+      - currency
+      - openingPaise
+      - id
+      - balancePaise
+      - status
+      - createdAt
+      - updatedAt
+      - archived
+      - version
+      properties:
+        bankId:
+          $ref: '#/components/schemas/BankId'
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 45
+        type:
+          $ref: '#/components/schemas/AccountType'
+        currency:
+          type: string
+          enum:
+          - INR
+        openingPaise:
+          type: string
+          pattern: ^-?(0|[1-9][0-9]{0,14})$
+        last4:
+          type: string
+          pattern: ^[0-9]{4}$
+        notes:
+          type: string
+          minLength: 0
+          maxLength: 250
+        id:
+          type: string
+          format: uuid
+        balancePaise:
+          type: string
+        status:
+          $ref: '#/components/schemas/ConnectionStatus'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        lastSyncAt:
+          type: string
+          format: date-time
+        archived:
+          type: boolean
+        version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+    NewTransaction:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - accountId
+      - kind
+      - status
+      - amountPaise
+      - category
+      - description
+      - date
+      properties:
+        id:
+          type: string
+          format: uuid
+        accountId:
+          type: string
+          format: uuid
+        toAccountId:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/Kind'
+        status:
+          type: string
+          enum:
+          - pending
+          - posted
+        amountPaise:
+          type: string
+          pattern: ^[1-9][0-9]{0,14}$
+        category:
+          $ref: '#/components/schemas/Category'
+        description:
+          type: string
+          minLength: 1
+          maxLength: 80
+        date:
+          type: string
+          format: date
+    Transaction:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - accountId
+      - kind
+      - status
+      - amountPaise
+      - category
+      - description
+      - date
+      - createdAt
+      - source
+      properties:
+        id:
+          type: string
+          format: uuid
+        accountId:
+          type: string
+          format: uuid
+        toAccountId:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/Kind'
+        status:
+          type: string
+          enum:
+          - posted
+          - pending
+          - void
+        amountPaise:
+          type: string
+          pattern: ^[1-9][0-9]{0,14}$
+        category:
+          $ref: '#/components/schemas/Category'
+        description:
+          type: string
+          minLength: 1
+          maxLength: 80
+        date:
+          type: string
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+        source:
+          type: string
+          enum:
+          - manual
+          - provider
+    Budget:
+      type: object
+      additionalProperties: false
+      required:
+      - month
+      - category
+      - limitPaise
+      properties:
+        month:
+          type: string
+          pattern: ^20[0-9]{2}-(0[1-9]|1[0-2])$
+        category:
+          $ref: '#/components/schemas/Category'
+        limitPaise:
+          type: string
+          pattern: ^[1-9][0-9]{0,14}$
+    Dashboard:
+      type: object
+      additionalProperties: false
+      required:
+      - accounts
+      - transactions
+      - budgets
+      - revision
+      properties:
+        accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Account'
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+        budgets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Budget'
+        revision:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+    Question:
+      type: object
+      additionalProperties: false
+      required:
+      - question
+      - month
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 240
+        month:
+          type: string
+          pattern: ^20[0-9]{2}-(0[1-9]|1[0-2])$
+    Answer:
+      type: object
+      additionalProperties: false
+      required:
+      - answer
+      properties:
+        answer:
+          type: string
+          minLength: 1
+          maxLength: 6000
+    Problem:
+      type: object
+      additionalProperties: false
+      required:
+      - message
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 300
+    Result:
+      type: object
+      additionalProperties: false
+      required:
+      - ok
+      properties:
+        ok:
+          type: boolean

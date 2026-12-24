@@ -1,0 +1,14 @@
+packages:
+  - 'artifacts/*'
+  - 'lib/*'
+allowBuilds:
+  esbuild: true
+  '@clerk/shared': false
+  '@tailwindcss/oxide': false
+  sharp: false
+  '@scarf/scarf': false
+overrides:
+  'esbuild@<0.28.1': 0.28.2
+  'parse5@>=8.0.0 <8.1.1': 8.1.1
+  'typedoc>minimatch': 11.0.10
+  '@types/jsdom>parse5': 8.1.1

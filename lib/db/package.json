@@ -1,0 +1,5 @@
+{
+  "name": "@finance/db",
+  "private": true,
+  "type": "module"
+}
