@@ -1,0 +1,5 @@
+{
+  "name": "@finance/api-zod",
+  "private": true,
+  "type": "module"
+}
