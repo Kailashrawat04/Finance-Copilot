@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="seq-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <marker id="seq-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0c5132"/>
+    </marker>
+  </defs>
+  <rect width="880" height="420" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Participant Headers -->
+  <rect x="44" y="22" width="160" height="40" rx="8" fill="#0f172a"/>
+  <text x="124" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Dashboard</text>
+
+  <rect x="256" y="22" width="160" height="40" rx="8" fill="#0c5132"/>
+  <text x="336" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Finance API</text>
+
+  <rect x="468" y="22" width="160" height="40" rx="8" fill="#0f172a"/>
+  <text x="548" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">PostgreSQL</text>
+
+  <rect x="680" y="22" width="160" height="40" rx="8" fill="#0f172a"/>
+  <text x="760" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Worker</text>
+
+  <!-- Lifelines -->
+  <line x1="124" y1="62" x2="124" y2="396" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="336" y1="62" x2="336" y2="396" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="548" y1="62" x2="548" y2="396" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="760" y1="62" x2="760" y2="396" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Step 1 -->
+  <text x="230" y="96" text-anchor="middle" font-size="12" fill="#0f172a">Submit transfer + UUID</text>
+  <line x1="124" y1="104" x2="330" y2="104" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seq-arrow)"/>
+
+  <!-- Step 2 -->
+  <text x="442" y="134" text-anchor="middle" font-size="12" fill="#0f172a">Lock owner, check receipt</text>
+  <line x1="336" y1="142" x2="542" y2="142" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seq-arrow)"/>
+
+  <!-- Step 3 -->
+  <text x="442" y="172" text-anchor="middle" font-size="12" fill="#0c5132" font-weight="600">Commit pair and receipt</text>
+  <line x1="336" y1="180" x2="542" y2="180" stroke="#0c5132" stroke-width="1.5" marker-end="url(#seq-arrow-green)"/>
+
+  <!-- Step 4 -->
+  <text x="654" y="210" text-anchor="middle" font-size="12" fill="#0c5132" font-weight="600">Relay event after commit</text>
+  <line x1="548" y1="218" x2="754" y2="218" stroke="#0c5132" stroke-width="1.5" marker-end="url(#seq-arrow-green)"/>
+
+  <!-- Step 5 -->
+  <text x="230" y="254" text-anchor="middle" font-size="12" fill="#0f172a">Retry with the same UUID</text>
+  <line x1="124" y1="262" x2="330" y2="262" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seq-arrow)"/>
+
+  <!-- Step 6 -->
+  <text x="442" y="292" text-anchor="middle" font-size="12" fill="#0f172a">Find matching receipt</text>
+  <line x1="336" y1="300" x2="542" y2="300" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seq-arrow)"/>
+
+  <!-- Step 7 -->
+  <text x="442" y="330" text-anchor="middle" font-size="12" fill="#0f172a">Return previous result</text>
+  <line x1="548" y1="338" x2="342" y2="338" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seq-arrow)"/>
+
+  <!-- Step 8 -->
+  <text x="230" y="368" text-anchor="middle" font-size="12" fill="#0f172a">Show one transfer</text>
+  <line x1="336" y1="376" x2="130" y2="376" stroke="#0f172a" stroke-width="1.5" marker-end="url(#seq-arrow)"/>
+</svg>
