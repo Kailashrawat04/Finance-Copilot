@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"workspace.changed.v1",
+  "description":"BullMQ job data. The job name is workspace.changed.v1 and the job ID equals the event ID. The worker resolves ownership and revision inside PostgreSQL.",
+  "type":"object",
+  "required":["id"],
+  "additionalProperties":false,
+  "properties":{"id":{"type":"string","format":"uuid"}}
+}

@@ -1,0 +1,1603 @@
+openapi: 3.0.3
+info:
+  title: Finance Copilot
+  version: 2.1.0
+  description: Owner-scoped INR ledger. Monetary values use integer paise strings.
+    Supply a stable UUID Idempotency-Key for retryable writes. The transaction body
+    ID is its replay key.
+security:
+- clerk: []
+- workspaceCookie: []
+paths:
+  /api/finance/dashboard:
+    get:
+      operationId: getDashboard
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/accounts:
+    get:
+      operationId: listAccounts
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    post:
+      operationId: createAccount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewAccount'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/accounts/{id}:
+    get:
+      operationId: getAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    patch:
+      operationId: editAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditAccount'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    delete:
+      operationId: deleteAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/accounts/{id}/archive:
+    post:
+      operationId: archiveAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/accounts/{id}/restore:
+    post:
+      operationId: restoreAccount
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/transactions:
+    get:
+      operationId: listTransactions
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Transaction'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+    post:
+      operationId: createTransaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTransaction'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/transactions/{id}/post:
+    post:
+      operationId: postTransaction
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/transactions/{id}/void:
+    post:
+      operationId: voidTransaction
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/budgets:
+    put:
+      operationId: setBudget
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Budget'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/assistant:
+    post:
+      operationId: askAssistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Question'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Answer'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/workspace:
+    get:
+      operationId: getWorkspace
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/history:
+    get:
+      operationId: readHistory
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoryPage'
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: accountId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - posted
+          - void
+      - name: start
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: end
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: category
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Category'
+      - name: kind
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Kind'
+      - name: search
+        in: query
+        required: false
+        schema:
+          type: string
+  /api/finance/adjustments:
+    post:
+      operationId: createAdjustment
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - accountId
+              - version
+              - currency
+              - deltaPaise
+              - reason
+              properties:
+                accountId:
+                  type: string
+                  format: uuid
+                version:
+                  type: integer
+                  minimum: 0
+                currency:
+                  type: string
+                  enum:
+                  - INR
+                deltaPaise:
+                  type: string
+                  pattern: ^-?[1-9][0-9]{0,14}$
+                reason:
+                  type: string
+                  minLength: 3
+                  maxLength: 80
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/adjustments/{id}/reverse:
+    post:
+      operationId: reverseAdjustment
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - version
+              properties:
+                version:
+                  type: integer
+                  minimum: 0
+  /api/finance/migration:
+    post:
+      operationId: reviewLegacy
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - revision
+              - reason
+              properties:
+                revision:
+                  type: integer
+                  minimum: 0
+                reason:
+                  type: string
+                  minLength: 3
+                  maxLength: 80
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/imports:
+    post:
+      operationId: stageImport
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - accountId
+              - format
+              properties:
+                accountId:
+                  type: string
+                  format: uuid
+                format:
+                  type: string
+                  enum:
+                  - csv
+                  - pdf
+                  - sample
+                  - sandbox
+                content:
+                  type: string
+                  maxLength: 350000
+                connectionId:
+                  type: string
+                  format: uuid
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/imports/{id}:
+    get:
+      operationId: readImport
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    delete:
+      operationId: discardImport
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/imports/{id}/confirm:
+    post:
+      operationId: confirmImport
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - version
+              properties:
+                version:
+                  type: integer
+                  minimum: 0
+  /api/finance/connections:
+    post:
+      operationId: createConsent
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - accountId
+              - agree
+              properties:
+                accountId:
+                  type: string
+                  format: uuid
+                agree:
+                  type: boolean
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/connections/{id}:
+    get:
+      operationId: getConsent
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    delete:
+      operationId: revokeConsent
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/goals:
+    post:
+      operationId: createGoal
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - name
+              - target
+              - saved
+              - deadline
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 45
+                target:
+                  type: string
+                  pattern: ^[1-9][0-9]{0,14}$
+                saved:
+                  type: string
+                  pattern: ^(0|[1-9][0-9]{0,14})$
+                deadline:
+                  type: string
+                  format: date
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/goals/{id}:
+    patch:
+      operationId: updateGoal
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - saved
+              - revision
+              properties:
+                saved:
+                  type: string
+                  pattern: ^(0|[1-9][0-9]{0,14})$
+                revision:
+                  type: integer
+                  minimum: 0
+    delete:
+      operationId: deleteGoal
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/preferences:
+    put:
+      operationId: updatePreferences
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - score
+              - ai
+              - threshold
+              properties:
+                score:
+                  type: boolean
+                ai:
+                  type: boolean
+                threshold:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/reviews:
+    post:
+      operationId: reviewInsight
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - id
+              - type
+              - decision
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                type:
+                  type: string
+                  enum:
+                  - recurring
+                  - duplicate
+                  - unusual
+                  - category
+                decision:
+                  type: string
+                  enum:
+                  - confirmed
+                  - dismissed
+                category:
+                  $ref: '#/components/schemas/Category'
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/privacy:
+    get:
+      operationId: exportWorkspace
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/finance/deletion:
+    post:
+      operationId: requestErasure
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - confirm
+              properties:
+                confirm:
+                  type: boolean
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+    delete:
+      operationId: cancelErasure
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: false
+        description: Required at the gateway. The client transport adds this UUID
+          when omitted.
+        schema:
+          type: string
+          format: uuid
+  /api/finance/notifications:
+    get:
+      operationId: listNotifications
+      responses:
+        '200':
+          description: Most recent processed revisions for this signed-in owner
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    revision:
+                      type: integer
+                    created_at:
+                      type: string
+                      format: date-time
+  /api/finance/overview:
+    get:
+      operationId: readOverview
+      description: Latest six transactions, active and archived accounts, and the
+        selected monthly totals across all posted rows. The memory fixture returns
+        its complete transaction array.
+      parameters:
+      - name: month
+        in: query
+        required: true
+        schema:
+          type: string
+          pattern: ^20[0-9]{2}-(0[1-9]|1[0-2])$
+      responses:
+        '200':
+          description: Dashboard and optional rollup
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+components:
+  securitySchemes:
+    clerk:
+      type: http
+      scheme: bearer
+    workspaceCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-fc
+  schemas:
+    BankId:
+      type: string
+      enum:
+      - sbi
+      - hdfc
+      - icici
+      - axis
+      - pnb
+      - kotak
+      - bob
+      - canara
+      - union
+      - boi
+      - idfc
+      - federal
+      - indusind
+      - 'yes'
+      - indian
+      - iob
+      - central
+      - uco
+      - bom
+      - psb
+    AccountType:
+      type: string
+      enum:
+      - Savings
+      - Current
+      - Salary
+      - Credit card
+      - Cash
+      - Other
+    ConnectionStatus:
+      type: string
+      enum:
+      - manual
+      - not_connected
+      - connecting
+      - connected
+      - connection_expired
+      - sync_failed
+    Kind:
+      type: string
+      enum:
+      - income
+      - expense
+      - transfer
+      - refund
+    Category:
+      type: string
+      enum:
+      - Food
+      - Travel
+      - Shopping
+      - Bills
+      - Housing
+      - Health
+      - Education
+      - Entertainment
+      - Salary
+      - Transfer
+      - Other
+    NewAccount:
+      type: object
+      additionalProperties: false
+      required:
+      - bankId
+      - nickname
+      - type
+      - currency
+      - openingPaise
+      properties:
+        bankId:
+          $ref: '#/components/schemas/BankId'
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 45
+        type:
+          $ref: '#/components/schemas/AccountType'
+        currency:
+          type: string
+          enum:
+          - INR
+        openingPaise:
+          type: string
+          pattern: ^-?(0|[1-9][0-9]{0,14})$
+        last4:
+          type: string
+          pattern: ^[0-9]{4}$
+        notes:
+          type: string
+          minLength: 0
+          maxLength: 250
+    EditAccount:
+      type: object
+      additionalProperties: false
+      required:
+      - version
+      properties:
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 45
+        notes:
+          type: string
+          minLength: 0
+          maxLength: 250
+        balancePaise:
+          type: string
+          pattern: ^-?(0|[1-9][0-9]{0,14})$
+        version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 80
+    Account:
+      type: object
+      additionalProperties: false
+      required:
+      - bankId
+      - nickname
+      - type
+      - currency
+      - openingPaise
+      - id
+      - balancePaise
+      - status
+      - createdAt
+      - updatedAt
+      - archived
+      - version
+      properties:
+        bankId:
+          $ref: '#/components/schemas/BankId'
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 45
+        type:
+          $ref: '#/components/schemas/AccountType'
+        currency:
+          type: string
+          enum:
+          - INR
+        openingPaise:
+          type: string
+          pattern: ^-?(0|[1-9][0-9]{0,14})$
+        last4:
+          type: string
+          pattern: ^[0-9]{4}$
+        notes:
+          type: string
+          minLength: 0
+          maxLength: 250
+        id:
+          type: string
+          format: uuid
+        balancePaise:
+          type: string
+        status:
+          $ref: '#/components/schemas/ConnectionStatus'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        lastSyncAt:
+          type: string
+          format: date-time
+        archived:
+          type: boolean
+        version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+    NewTransaction:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - accountId
+      - kind
+      - status
+      - amountPaise
+      - category
+      - description
+      - date
+      properties:
+        id:
+          type: string
+          format: uuid
+        accountId:
+          type: string
+          format: uuid
+        toAccountId:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/Kind'
+        status:
+          type: string
+          enum:
+          - pending
+          - posted
+        amountPaise:
+          type: string
+          pattern: ^[1-9][0-9]{0,14}$
+        category:
+          $ref: '#/components/schemas/Category'
+        description:
+          type: string
+          minLength: 1
+          maxLength: 80
+        date:
+          type: string
+          format: date
+    Transaction:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - accountId
+      - kind
+      - status
+      - amountPaise
+      - category
+      - description
+      - date
+      - createdAt
+      - source
+      properties:
+        id:
+          type: string
+          format: uuid
+        accountId:
+          type: string
+          format: uuid
+        toAccountId:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/Kind'
+        status:
+          type: string
+          enum:
+          - posted
+          - pending
+          - void
+        amountPaise:
+          type: string
+          pattern: ^[1-9][0-9]{0,14}$
+        category:
+          $ref: '#/components/schemas/Category'
+        description:
+          type: string
+          minLength: 1
+          maxLength: 80
+        date:
+          type: string
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+        source:
+          type: string
+          enum:
+          - manual
+          - provider
+          - statement
+          - sandbox
+    Budget:
+      type: object
+      additionalProperties: false
+      required:
+      - month
+      - category
+      - limitPaise
+      properties:
+        month:
+          type: string
+          pattern: ^20[0-9]{2}-(0[1-9]|1[0-2])$
+        category:
+          $ref: '#/components/schemas/Category'
+        limitPaise:
+          type: string
+          pattern: ^[1-9][0-9]{0,14}$
+    Dashboard:
+      type: object
+      additionalProperties: false
+      required:
+      - accounts
+      - transactions
+      - budgets
+      - revision
+      properties:
+        accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Account'
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+        budgets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Budget'
+        revision:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+    Question:
+      type: object
+      additionalProperties: false
+      required:
+      - question
+      - month
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 240
+        month:
+          type: string
+          pattern: ^20[0-9]{2}-(0[1-9]|1[0-2])$
+    Answer:
+      type: object
+      additionalProperties: false
+      required:
+      - answer
+      properties:
+        answer:
+          type: string
+          minLength: 1
+          maxLength: 6000
+    Problem:
+      type: object
+      additionalProperties: false
+      required:
+      - message
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 300
+    Result:
+      type: object
+      additionalProperties: false
+      required:
+      - ok
+      properties:
+        ok:
+          type: boolean
+    HistoryPage:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - revision
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+        revision:
+          type: integer
+          minimum: 0
+        next:
+          type: string
